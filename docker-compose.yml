@@ -1,0 +1,12 @@
+services:
+  approval-service:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:////data/approval.db
+    volumes:
+      - approval_data:/data
+
+volumes:
+  approval_data:
